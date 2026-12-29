@@ -79,3 +79,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_slope_percent_measures_linear_growth(self):
         self.assertAlmostEqual(slope_pct([1, 2, 3]), 50.0)
 
+
+    def test_percentage_handles_zero_denominator(self):
+        self.assertEqual(pct(12, 0), 0.0)
+
