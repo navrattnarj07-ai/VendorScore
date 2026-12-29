@@ -55,3 +55,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_population_standard_deviation_uses_population_denominator(self):
         self.assertAlmostEqual(pstdev([2, 4, 6]), math.sqrt(8 / 3))
 
+
+    def test_coefficient_of_variation_caps_zero_mean(self):
+        self.assertEqual(cv([0, 0, 0]), 9.99)
+
