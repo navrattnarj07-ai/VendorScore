@@ -29,3 +29,8 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_scale_maps_upper_anchor_to_one_hundred(self):
         self.assertEqual(scale(20, 10, 20), 100.0)
 
+
+    def test_scale_clamps_out_of_range_values(self):
+        self.assertEqual(scale(0, 10, 20), 0.0)
+        self.assertEqual(scale(30, 10, 20), 100.0)
+
