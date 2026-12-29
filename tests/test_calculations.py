@@ -17,3 +17,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_clamp_respects_upper_bound(self):
         self.assertEqual(clamp(125), 100.0)
 
+
+    def test_clamp_preserves_values_inside_range(self):
+        self.assertEqual(clamp(42, 10, 60), 42)
+
