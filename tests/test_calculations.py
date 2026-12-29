@@ -13,3 +13,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_clamp_respects_lower_bound(self):
         self.assertEqual(clamp(-5), 0.0)
 
+
+    def test_clamp_respects_upper_bound(self):
+        self.assertEqual(clamp(125), 100.0)
+
