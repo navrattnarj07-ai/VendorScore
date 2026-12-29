@@ -59,3 +59,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_coefficient_of_variation_caps_zero_mean(self):
         self.assertEqual(cv([0, 0, 0]), 9.99)
 
+
+    def test_median_handles_odd_length_series(self):
+        self.assertEqual(median([9, 1, 5]), 5)
+
