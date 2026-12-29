@@ -87,3 +87,6 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_add_months_rolls_over_year_boundary(self):
         self.assertEqual(add_months(date(2026, 12, 1), 1), date(2027, 1, 1))
 
+
+    def test_month_end_handles_leap_year(self):
+        self.assertEqual(month_end(date(2024, 2, 10)), date(2024, 2, 29))
