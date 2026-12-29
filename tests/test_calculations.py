@@ -47,3 +47,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_mean_calculates_arithmetic_average(self):
         self.assertEqual(mean([2, 4, 6]), 4.0)
 
+
+    def test_population_standard_deviation_handles_single_value(self):
+        self.assertEqual(pstdev([7]), 0.0)
+
