@@ -75,3 +75,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_slope_percent_is_zero_for_flat_series(self):
         self.assertEqual(slope_pct([5, 5, 5]), 0.0)
 
+
+    def test_slope_percent_measures_linear_growth(self):
+        self.assertAlmostEqual(slope_pct([1, 2, 3]), 50.0)
+
