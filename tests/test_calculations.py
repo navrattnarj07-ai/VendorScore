@@ -51,3 +51,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_population_standard_deviation_handles_single_value(self):
         self.assertEqual(pstdev([7]), 0.0)
 
+
+    def test_population_standard_deviation_uses_population_denominator(self):
+        self.assertAlmostEqual(pstdev([2, 4, 6]), math.sqrt(8 / 3))
+
