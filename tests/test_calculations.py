@@ -67,3 +67,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_median_averages_middle_pair(self):
         self.assertEqual(median([8, 2, 6, 4]), 5.0)
 
+
+    def test_median_returns_zero_for_empty_series(self):
+        self.assertEqual(median([]), 0.0)
+
