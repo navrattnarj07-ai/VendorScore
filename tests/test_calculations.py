@@ -43,3 +43,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_mean_returns_zero_for_empty_input(self):
         self.assertEqual(mean([]), 0.0)
 
+
+    def test_mean_calculates_arithmetic_average(self):
+        self.assertEqual(mean([2, 4, 6]), 4.0)
+
