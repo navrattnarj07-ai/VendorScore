@@ -1,0 +1,15 @@
+"""Focused unit tests for the shared numerical and date helpers."""
+
+import math
+import unittest
+from datetime import date
+
+from backend.utils.calculations import (
+    add_months, clamp, cv, mean, median, month_end, pct, pstdev, scale, slope_pct,
+)
+
+
+class CalculationHelpersTests(unittest.TestCase):
+    def test_clamp_respects_lower_bound(self):
+        self.assertEqual(clamp(-5), 0.0)
+
