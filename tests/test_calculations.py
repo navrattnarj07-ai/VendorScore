@@ -63,3 +63,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_median_handles_odd_length_series(self):
         self.assertEqual(median([9, 1, 5]), 5)
 
+
+    def test_median_averages_middle_pair(self):
+        self.assertEqual(median([8, 2, 6, 4]), 5.0)
+
