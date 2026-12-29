@@ -2,10 +2,10 @@
 
 import math
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 
 from backend.utils.calculations import (
-    add_months, clamp, cv, mean, median, month_end, pct, pstdev, scale, slope_pct,
+    IST, add_months, clamp, cv, mean, median, month_end, pct, pstdev, scale, slope_pct, to_local_naive,
 )
 
 
@@ -90,3 +90,10 @@ class CalculationHelpersTests(unittest.TestCase):
 
     def test_month_end_handles_leap_year(self):
         self.assertEqual(month_end(date(2024, 2, 10)), date(2024, 2, 29))
+
+    def test_timezone_aware_datetime_is_normalized_to_ist(self):
+        utc_value = datetime(2026, 12, 29, 6, 30, tzinfo=timezone.utc)
+        expected = datetime(2026, 12, 29, 12, 0)
+        self.assertEqual(to_local_naive(utc_value), expected)
+        naive_value = datetime(2026, 12, 29, 12, 0)
+        self.assertEqual(to_local_naive(naive_value), naive_value)
