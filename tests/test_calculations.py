@@ -34,3 +34,8 @@ class CalculationHelpersTests(unittest.TestCase):
         self.assertEqual(scale(0, 10, 20), 0.0)
         self.assertEqual(scale(30, 10, 20), 100.0)
 
+
+    def test_scale_handles_equal_anchors(self):
+        self.assertEqual(scale(5, 5, 5), 100.0)
+        self.assertEqual(scale(4, 5, 5), 0.0)
+
