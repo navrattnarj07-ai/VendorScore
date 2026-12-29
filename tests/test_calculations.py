@@ -25,3 +25,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_scale_maps_lower_anchor_to_zero(self):
         self.assertEqual(scale(10, 10, 20), 0.0)
 
+
+    def test_scale_maps_upper_anchor_to_one_hundred(self):
+        self.assertEqual(scale(20, 10, 20), 100.0)
+
