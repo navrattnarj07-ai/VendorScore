@@ -39,3 +39,7 @@ class CalculationHelpersTests(unittest.TestCase):
         self.assertEqual(scale(5, 5, 5), 100.0)
         self.assertEqual(scale(4, 5, 5), 0.0)
 
+
+    def test_mean_returns_zero_for_empty_input(self):
+        self.assertEqual(mean([]), 0.0)
+
