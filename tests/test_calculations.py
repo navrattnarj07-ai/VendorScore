@@ -83,3 +83,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_percentage_handles_zero_denominator(self):
         self.assertEqual(pct(12, 0), 0.0)
 
+
+    def test_add_months_rolls_over_year_boundary(self):
+        self.assertEqual(add_months(date(2026, 12, 1), 1), date(2027, 1, 1))
+
