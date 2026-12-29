@@ -71,3 +71,7 @@ class CalculationHelpersTests(unittest.TestCase):
     def test_median_returns_zero_for_empty_series(self):
         self.assertEqual(median([]), 0.0)
 
+
+    def test_slope_percent_is_zero_for_flat_series(self):
+        self.assertEqual(slope_pct([5, 5, 5]), 0.0)
+
